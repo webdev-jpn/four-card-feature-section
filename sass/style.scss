@@ -1,0 +1,223 @@
+// Breakpoints
+$breakpoints: (
+  mobile: 375px,
+  tablet-min: 768px,
+  tablet-max: 1439px,
+  desktop: 1440px,
+);
+
+// Mixin
+@mixin mq($device) {
+  @media (min-width: map-get($breakpoints, $device)) {
+    @content;
+  }
+}
+
+@mixin mq-between($min, $max) {
+  @media (min-width: map-get($breakpoints, $min)) and (max-width: map-get($breakpoints, $max)) {
+    @content;
+  }
+}
+
+// Fonts
+$font-size-base: 15px;
+$font-family-base: "Poppins", sans-serif;
+$font-weight-light: 200;
+$font-weight-normal: 400;
+$font-weight-bold: 600;
+
+// Colors
+$gray: #6a7178;
+$dark_gray: #4d4f62;
+$white: #fff;
+$red: #ea5454;
+$cyan: #44d3d2;
+$blue: #549ef2;
+$orange: #fcae4a;
+
+.br--pc {
+  display: none;
+
+  @include mq(desktop) {
+    display: inline;
+  }
+}
+
+html {
+  font-size: $font-size-base;
+}
+
+body {
+  font-size: 1rem;
+  font-family: $font-family-base;
+  font-weight: $font-weight-normal;
+  color: $dark_gray;
+}
+
+main {
+  background-color: rgb(245, 245, 245);
+}
+
+.wrapper {
+  max-width: 20.93rem; // 314px
+  margin: 0 auto;
+  padding-top: 3.733rem;
+  padding-bottom: 3.733rem;
+
+  @include mq-between(tablet-min, tablet-max) {
+    max-width: 44rem;
+    height: 100vh;
+  }
+
+  @include mq(desktop) {
+    max-width: 74.26rem;
+    height: 100vh;
+    padding-top: 6.8rem;
+  }
+}
+
+.text {
+}
+
+.text__subtitle,
+.text__title {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+
+  @include mq(tablet-min) {
+    font-size: 2.4rem;
+  }
+}
+
+.text__subtitle,
+.text__title,
+.text__content {
+  text-align: center;
+}
+
+.text__subtitle {
+  font-weight: $font-weight-light;
+}
+
+.text__title {
+  font-weight: $font-weight-bold;
+}
+
+.text__content {
+  line-height: 1.4;
+  letter-spacing: 0.006rem;
+  margin-top: 1.066rem;
+}
+
+.cards {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.133rem;
+
+  @include mq(desktop) {
+    width: 100%;
+    margin-top: 4.933rem;
+  }
+}
+
+.grid {
+  @include mq-between(tablet-min, tablet-max) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      ". card-red card-red ."
+      "card-cyan card-cyan card-orange card-orange"
+      ". card-blue card-blue .";
+
+    & > .card:nth-child(1) {
+      grid-area: card-cyan;
+    }
+    & > .card:nth-child(2) {
+      grid-area: card-red;
+    }
+    & > .card:nth-child(3) {
+      grid-area: card-orange;
+    }
+    & > .card:nth-child(4) {
+      grid-area: card-blue;
+    }
+  }
+
+  @include mq(desktop) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      ". card-red ."
+      "card-cyan card-red card-blue"
+      "card-cyan card-orange card-blue"
+      ". card-orange .";
+
+    & > .card:nth-child(1) {
+      grid-area: card-cyan;
+    }
+    & > .card:nth-child(2) {
+      grid-area: card-red;
+    }
+    & > .card:nth-child(3) {
+      grid-area: card-orange;
+    }
+    & > .card:nth-child(4) {
+      grid-area: card-blue;
+    }
+  }
+}
+
+.card {
+  width: 100%;
+  background-color: $white;
+  border-radius: 8px;
+  padding: 1.866rem 2.133rem 3.15rem;
+  box-shadow: 0 4px 20px lightgray;
+
+  @include mq(desktop) {
+    max-width: 23.33rem;
+  }
+}
+
+.card--cyan {
+  border-top: 4px solid $cyan;
+}
+
+.card--red {
+  border-top: 4px solid $red;
+}
+
+.card--orange {
+  border-top: 4px solid $orange;
+}
+
+.card--blue {
+  border-top: 4px solid $blue;
+}
+
+.card__heading {
+  font-size: 1.333rem;
+  line-height: 1.35;
+  font-weight: $font-weight-bold;
+}
+
+.card__text {
+  margin-top: 0.4rem;
+  font-size: 0.866rem;
+  line-height: 1.6;
+  letter-spacing: 0.09px;
+  color: $gray;
+}
+
+.card__image {
+  margin-top: 2.133rem;
+  display: flex;
+  justify-content: flex-end;
+
+  img {
+    width: 64px;
+    height: auto;
+  }
+}

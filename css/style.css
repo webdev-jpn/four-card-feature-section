@@ -1,0 +1,181 @@
+.br--pc {
+  display: none;
+}
+@media (min-width: 1440px) {
+  .br--pc {
+    display: inline;
+  }
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  color: #4d4f62;
+}
+
+main {
+  background-color: rgb(245, 245, 245);
+}
+
+.wrapper {
+  max-width: 20.93rem;
+  margin: 0 auto;
+  padding-top: 3.733rem;
+  padding-bottom: 3.733rem;
+}
+@media (min-width: 768px) and (max-width: 1439px) {
+  .wrapper {
+    max-width: 44rem;
+    height: 100vh;
+  }
+}
+@media (min-width: 1440px) {
+  .wrapper {
+    max-width: 74.26rem;
+    height: 100vh;
+    padding-top: 6.8rem;
+  }
+}
+
+.text__subtitle,
+.text__title {
+  font-size: 1.6rem;
+  line-height: 1.4;
+  letter-spacing: 0.25px;
+}
+@media (min-width: 768px) {
+  .text__subtitle,
+.text__title {
+    font-size: 2.4rem;
+  }
+}
+
+.text__subtitle,
+.text__title,
+.text__content {
+  text-align: center;
+}
+
+.text__subtitle {
+  font-weight: 200;
+}
+
+.text__title {
+  font-weight: 600;
+}
+
+.text__content {
+  line-height: 1.4;
+  letter-spacing: 0.006rem;
+  margin-top: 1.066rem;
+}
+
+.cards {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.133rem;
+}
+@media (min-width: 1440px) {
+  .cards {
+    width: 100%;
+    margin-top: 4.933rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: ". card-red card-red ." "card-cyan card-cyan card-orange card-orange" ". card-blue card-blue .";
+  }
+  .grid > .card:nth-child(1) {
+    grid-area: card-cyan;
+  }
+  .grid > .card:nth-child(2) {
+    grid-area: card-red;
+  }
+  .grid > .card:nth-child(3) {
+    grid-area: card-orange;
+  }
+  .grid > .card:nth-child(4) {
+    grid-area: card-blue;
+  }
+}
+@media (min-width: 1440px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas: ". card-red ." "card-cyan card-red card-blue" "card-cyan card-orange card-blue" ". card-orange .";
+  }
+  .grid > .card:nth-child(1) {
+    grid-area: card-cyan;
+  }
+  .grid > .card:nth-child(2) {
+    grid-area: card-red;
+  }
+  .grid > .card:nth-child(3) {
+    grid-area: card-orange;
+  }
+  .grid > .card:nth-child(4) {
+    grid-area: card-blue;
+  }
+}
+
+.card {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1.866rem 2.133rem 3.15rem;
+  box-shadow: 0 4px 20px lightgray;
+}
+@media (min-width: 1440px) {
+  .card {
+    max-width: 23.33rem;
+  }
+}
+
+.card--cyan {
+  border-top: 4px solid #44d3d2;
+}
+
+.card--red {
+  border-top: 4px solid #ea5454;
+}
+
+.card--orange {
+  border-top: 4px solid #fcae4a;
+}
+
+.card--blue {
+  border-top: 4px solid #549ef2;
+}
+
+.card__heading {
+  font-size: 1.333rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.card__text {
+  margin-top: 0.4rem;
+  font-size: 0.866rem;
+  line-height: 1.6;
+  letter-spacing: 0.09px;
+  color: #6a7178;
+}
+
+.card__image {
+  margin-top: 2.133rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.card__image img {
+  width: 64px;
+  height: auto;
+}
